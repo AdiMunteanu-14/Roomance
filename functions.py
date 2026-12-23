@@ -75,7 +75,6 @@ def filter_candidates(user, roommates):
 
     return suitable_candidates
                      
-
 ##########################################################################
 
 def run_tests ():
@@ -119,4 +118,3 @@ def run_tests ():
     assert filter_candidates(user, [Dana]) == [Dana]
     assert filter_candidates(user, [Noa]) == []
     assert filter_candidates(user,[]) == []
-    
