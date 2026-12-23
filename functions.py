@@ -53,6 +53,29 @@ def validate_input(user):
     
     return True
 
+###########################################################################
+
+def filter_candidates(user, roommates):
+    """
+    Receives user preferences and a list of roommates.
+    Returns candidates who meet the mandatory requirements.
+    Does not modify the original roommate list.
+    """
+
+    suitable_candidates = []
+
+    for candidate in roommates:
+        if user[0] == "Any" or candidate[2] == user[0]:
+            if user[1] <= candidate[1] <= user[2]:
+                if candidate[3] == user[3]:
+                    if abs(candidate[4] - user[4]) <= 500:
+                        if not candidate[7] or user[7] == "Yes":
+                            if not candidate[8] or user[8] == "Yes":
+                                suitable_candidates.append(candidate)
+
+    return suitable_candidates
+                     
+
 ##########################################################################
 
 def run_tests ():
@@ -88,3 +111,12 @@ def run_tests ():
     ) == False
 
     print("All tests passed!")
+
+    #Tests for filter_candidates
+    user =["Female",22,28,"Holon",3000,5,"Early","No","Yes","Rarely",2]
+    Dana = ["Dana",23, "Female","Holon",3000,5,"Early",False,True, "Rarely",2]
+    Noa = ["Noa",25, "Female","Holon",3000,5,"Early",True,True,"Rarely",2]
+    assert filter_candidates(user, [Dana]) == [Dana]
+    assert filter_candidates(user, [Noa]) == []
+    assert filter_candidates(user,[]) == []
+    
