@@ -1,4 +1,4 @@
-from matching import calculate_match
+from matching import calculate_match, explain_match
 
 def get_user_preferences():
     """
@@ -165,4 +165,35 @@ def run_tests ():
     assert get_top_matches([[100, Dana]]) == [[100, Dana]]
     assert get_top_matches([]) == []
 
+    # Tests for calculate_match
+
+    Lior = ["Lior", 24, "Female", "Holon", 3000, 4,
+            "Early", False, False, "Often", 5]
+
+    assert calculate_match(user, Dana) == 100
+    assert calculate_match(user, Lior) == 70
+    assert calculate_match(user, Maya) == 0
+
+        # Tests for explain_match
+
+    assert explain_match(user, Dana) == [
+        "Similar cleanliness level",
+        "Similar sleeping habits",
+        "Similar hosting frequency",
+        "Similar noise level"
+    ]
+
+    assert explain_match(user, Lior) == [
+        "Similar cleanliness level",
+        "Similar sleeping habits",
+        "Different hosting frequency",
+        "Different noise level"
+    ]
+
+    assert explain_match(user, Maya) == [
+        "Different cleanliness level",
+        "Different sleeping habits",
+        "Different hosting frequency",
+        "Different noise level"
+    ]
 print("All tests passed!")
