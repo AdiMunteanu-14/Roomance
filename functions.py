@@ -1,3 +1,5 @@
+from matching import calculate_match
+
 def get_user_preferences():
     """
     Recives no parameters.
@@ -76,6 +78,35 @@ def filter_candidates(user, roommates):
     return suitable_candidates
                      
 ##########################################################################
+def get_score(item):
+    return item[0]
+
+def rank_candidates(user, candidates):
+    """
+    Receives user preferences and a list of filtered candidates.
+    Returns candidates ranked by score from highest to lowest.
+    Does not modify the original candidate list.
+    """
+    ranked = []
+    for candidate in candidates:
+        score = calculate_match(user,candidate)
+        ranked.append([score, candidate])
+
+    ranked.sort(key=get_score, reverse=True)
+
+    return ranked
+
+###########################################################################
+
+def get_top_matches(ranked):
+    """
+    Receives a ranked list of candidates.
+    Returns up to three candidates with their scores.
+    Does not modify the original list.
+    """
+    return ranked[:3]
+
+############################################################################
 
 def run_tests ():
     """
@@ -109,7 +140,7 @@ def run_tests ():
         ["Female", 22, 28, "Holon", 0, 5, "Early", "No", "Yes", "Rarely", 2]
     ) == False
 
-    print("All tests passed!")
+    
 
     #Tests for filter_candidates
     user =["Female",22,28,"Holon",3000,5,"Early","No","Yes","Rarely",2]
@@ -118,3 +149,20 @@ def run_tests ():
     assert filter_candidates(user, [Dana]) == [Dana]
     assert filter_candidates(user, [Noa]) == []
     assert filter_candidates(user,[]) == []
+
+    #Tests for rank_candidates
+    Maya = ["Maya",24, "Female","Holon",3000,2,"Late",False,False, "Often",5] 
+
+    assert rank_candidates (user, [Maya, Dana]) == [[100,Dana], [0,Maya]]
+
+    assert rank_candidates(user, [Dana]) == [[100, Dana]]
+
+    assert rank_candidates(user, []) == []
+
+    #Tests for get_top_matches
+    ranked = [[100, Dana], [90, Noa], [80, Maya], [60,Dana]]
+    assert get_top_matches (ranked) == ranked[:3]
+    assert get_top_matches([[100, Dana]]) == [[100, Dana]]
+    assert get_top_matches([]) == []
+
+print("All tests passed!")
